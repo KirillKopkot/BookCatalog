@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-    </list>
+    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -101,7 +99,7 @@
       <workItem from="1794474599881" duration="1312000" />
       <workItem from="1794481188285" duration="7000" />
       <workItem from="1795112063012" duration="917000" />
-      <workItem from="1795409693948" duration="4417000" />
+      <workItem from="1795409693948" duration="5155000" />
     </task>
     <servers />
   </component>

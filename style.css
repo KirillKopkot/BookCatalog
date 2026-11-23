@@ -50,3 +50,12 @@ sticky-title {
     height: 96px;
     object-fit: cover;
 }
+
+/* шрифт для режима "I hate books" (включается из mood.js) */
+.rubik-broken-fax-regular,
+.rubik-broken-fax-regular .btn,
+.rubik-broken-fax-regular .navbar {
+    font-family: "Rubik Broken Fax", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}

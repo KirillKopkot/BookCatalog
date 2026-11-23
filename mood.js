@@ -19,6 +19,7 @@ let hateMode = false;
 function updatePage(data) {
     let hero = document.getElementById('hero');
     let image = document.getElementById('hero-image');
+    document.body.classList.toggle('rubik-broken-fax-regular', data === HATE);
     hero.className = data.bg + ' text-center py-5 px-3';
     hero.innerHTML = data.hero;
     image.className = data.bg + ' pb-4 px-3';
