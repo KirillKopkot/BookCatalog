@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3JGde9z6RBPt8jfDldbq3s9c65d" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.page-tags.js.executor": "Run",
+    "Node.js.tasks.js.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/home/kira/WebstormProjects/book_catalog2",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.intellij.mcpserver.settings"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/img" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/img" />
+      <recent name="$PROJECT_DIR$/design" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.9437.145" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="" />
+      <created>1789291431317</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1789291431317</updated>
+      <workItem from="1789291432315" duration="13841000" />
+      <workItem from="1789367022321" duration="642000" />
+      <workItem from="1789368298313" duration="9062000" />
+      <workItem from="1789466221805" duration="947000" />
+      <workItem from="1789543108526" duration="1335000" />
+      <workItem from="1789551109972" duration="1861000" />
+      <workItem from="1789618030400" duration="4482000" />
+      <workItem from="1789634686779" duration="406000" />
+      <workItem from="1789635102032" duration="1515000" />
+      <workItem from="1789639276709" duration="724000" />
+      <workItem from="1789845416777" duration="22000" />
+      <workItem from="1790420539325" duration="6535000" />
+      <workItem from="1790673214033" duration="278000" />
+      <workItem from="1791393369842" duration="2592000" />
+      <workItem from="1791634857445" duration="7511000" />
+      <workItem from="1791789981083" duration="1952000" />
+      <workItem from="1791796589638" duration="3061000" />
+      <workItem from="1791977027670" duration="3937000" />
+      <workItem from="1792054610830" duration="1767000" />
+      <workItem from="1793598675920" duration="160000" />
+      <workItem from="1793598947252" duration="8000" />
+      <workItem from="1793598968980" duration="6098000" />
+      <workItem from="1793810785200" duration="2163000" />
+      <workItem from="1793869474338" duration="1131000" />
+      <workItem from="1794196971746" duration="3904000" />
+      <workItem from="1794215274972" duration="2304000" />
+      <workItem from="1794387218661" duration="45000" />
+      <workItem from="1794474599881" duration="1312000" />
+      <workItem from="1794481188285" duration="7000" />
+      <workItem from="1795112063012" duration="917000" />
+      <workItem from="1795409693948" duration="4417000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="User">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="*" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

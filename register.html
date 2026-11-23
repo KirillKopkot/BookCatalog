@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="design/bundle.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+<main class="meadow" id="meadow">
+    <section class="grid" aria-label="Registration">
+
+<article class="task">
+  <span class="pc-deco-host task-host"><span class="pc-lift pc-card-w" style="display:block"><span class="pc-cut pc-sheet pc-card" data-cut="bold" data-seed="51">
+    <span class="pc-card-inlay-w" style="display:block"><span class="pc-card-inlay pc-sheet" data-cut="fine" data-seed="517">
+      <h2>Registration</h2>
+      <p>Fill in every field. Errors appear next to the field they belong to.</p>
+
+      <form id="reg-form" novalidate>
+        <span class="task-controls">
+
+          <span class="pc-lift pc-field-w" id="f-username"><span class="pc-cut pc-sheet pc-field" data-seed="201">
+            <label for="username">Username</label>
+            <span class="pc-input-hole"><input id="username" class="pc-input" data-cut="fine" data-seed="204" type="text" autocomplete="off" placeholder="Asan"></span>
+            <span class="pc-hint" id="username-err" aria-live="polite"></span>
+          </span></span>
+
+          <span class="pc-lift pc-field-w" id="f-password"><span class="pc-cut pc-sheet pc-field" data-seed="207">
+            <label for="password">Password</label>
+            <span class="pc-input-hole"><input id="password" class="pc-input" data-cut="fine" data-seed="210" type="password" autocomplete="new-password"></span>
+            <span class="pc-hint" id="password-err" aria-live="polite"></span>
+          </span></span>
+
+          <span class="pc-lift pc-field-w" id="f-confirm"><span class="pc-cut pc-sheet pc-field" data-seed="213">
+            <label for="confirm">Confirm password</label>
+            <span class="pc-input-hole"><input id="confirm" class="pc-input" data-cut="fine" data-seed="216" type="password" autocomplete="new-password"></span>
+            <span class="pc-hint" id="confirm-err" aria-live="polite"></span>
+          </span></span>
+
+          <span class="pc-lift pc-field-w" id="f-year"><span class="pc-cut pc-sheet pc-field" data-seed="219">
+            <label for="year">Year of birth</label>
+            <span class="pc-input-hole"><input id="year" class="pc-input" data-cut="fine" data-seed="222" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1995"></span>
+            <span class="pc-hint" id="year-err" aria-live="polite"></span>
+          </span></span>
+
+          <span class="pc-lift pc-field-w" id="f-photo"><span class="pc-cut pc-sheet pc-field" data-seed="225">
+            <label for="photo">Photo</label>
+            <span class="pc-input-hole"><input id="photo" class="pc-input pc-file" data-cut="fine" data-seed="228" type="file" accept="image/*"></span>
+            <span class="pc-hint" id="photo-err" aria-live="polite"></span>
+          </span></span>
+
+          <span class="pc-lift pc-field-w" id="f-about"><span class="pc-cut pc-sheet pc-field" data-seed="231">
+            <label for="about">About you (min. 30 words)</label>
+            <span class="pc-input-hole"><textarea id="about" class="pc-input pc-textarea" data-cut="fine" data-seed="234" rows="5" placeholder="Tell us a little about yourself…"></textarea></span>
+            <span class="pc-hint" id="about-err" aria-live="polite"></span>
+          </span></span>
+
+          <span class="pc-lift pc-btn-w">
+            <button type="submit" class="pc-cut pc-sheet pc-btn" data-seed="237">Register</button>
+          </span>
+        </span>
+      </form>
+    </span></span>
+  </span></span>
+  <span class="pc-card-tape"></span><span class="pc-card-badge"></span></span>
+</article>
+
+    </section>
+</main>
+
+<script src="register.js"></script>
+</body>
+</html>

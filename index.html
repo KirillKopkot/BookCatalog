@@ -30,17 +30,17 @@
 </nav>
 
 <main>
-<section class="bg-bk-blue text-center py-5 px-3">
+<section id="hero" class="bg-bk-blue text-center py-5 px-3">
     <h1 class="display-1 fw-bold mb-3">I love Books</h1>
     <p class="fs-5 text-secondary mb-0">booksbooksbooks</p>
 </section>
 
-<section class="bg-bk-blue pb-4 px-3">
+<section id="hero-image" class="bg-bk-blue pb-4 px-3">
     <img class="img-fluid d-block mx-auto rounded-5 w-100 object-fit-cover" style="max-height: 440px"
          src="img/RIPAMONTI · Home · Shopify.jpg" alt="RIPAMONTI">
 </section>
 
-<section class="bg-bk-blue py-4 px-3 px-md-5">
+<section id="bestsellers" class="bg-bk-blue py-4 px-3 px-md-5">
     <h2 class="fs-4 mb-4">Bestsellers</h2>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-4">
             <div class="col">
@@ -129,6 +129,9 @@
     <p class="text-secondary mb-0">books.example@gmail.com</p>
 </aside>
 
+<button type="button" id="mood-btn" class="btn btn-dark position-fixed bottom-0 start-0 m-3" onclick="changeMood()">Change mood</button>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="mood.js"></script>
 </body>
 </html>
