@@ -68,6 +68,7 @@ function validateAll() {
 byId('reg-form').addEventListener('submit', function (e) {
     e.preventDefault();
     if (validateAll()) {
+        saveProfile();
         alert('Registration successful! Welcome, ' + byId('username').value.trim() + '.');
     }
 });
@@ -81,3 +82,65 @@ for (let name in CHECKS) {
         if (name === 'password' && byId('confirm-err').textContent !== '') setError('confirm', validateConfirm());
     });
 }
+
+// ---------- профиль в localStorage ----------
+let PROFILE_KEY = 'userProfile';
+let NO_DATA_MSG = 'No saved user data was found.';
+
+// Сохраняет только имя, год рождения и "о себе" (без пароля и фото)
+function saveProfile() {
+    let profile = {
+        username: byId('username').value.trim(),
+        birthYear: Number(byId('year').value.trim()),
+        about: byId('about').value.trim()
+    };
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+}
+
+// Читает профиль; при отсутствии или битых данных возвращает null
+function loadProfile() {
+    let raw = localStorage.getItem(PROFILE_KEY);
+    if (raw === null) return null;
+    try {
+        let profile = JSON.parse(raw);
+        if (!profile || typeof profile.username !== 'string' ||
+            typeof profile.birthYear !== 'number' || typeof profile.about !== 'string') {
+            return null;
+        }
+        return profile;
+    } catch (e) {
+        return null;
+    }
+}
+
+// Выводит профиль через textContent (без HTML-инъекций)
+function renderProfile() {
+    let out = byId('profile-output');
+    out.textContent = '';
+    let profile = loadProfile();
+    if (profile === null) {
+        out.textContent = NO_DATA_MSG;
+        return;
+    }
+    let age = new Date().getFullYear() - profile.birthYear; // возраст не хранится
+    let rows = [
+        ['Username', profile.username],
+        ['Age', String(age)],
+        ['About', profile.about]
+    ];
+    for (let i = 0; i < rows.length; i++) {
+        let line = document.createElement('p');
+        let label = document.createElement('strong');
+        label.textContent = rows[i][0] + ': ';
+        line.appendChild(label);
+        line.appendChild(document.createTextNode(rows[i][1]));
+        out.appendChild(line);
+    }
+}
+
+byId('show-profile').addEventListener('click', renderProfile);
+
+byId('clear-profile').addEventListener('click', function () {
+    localStorage.removeItem(PROFILE_KEY);
+    renderProfile();
+});
