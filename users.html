@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="design/bundle.css">
+    <link rel="stylesheet" href="users.css">
+</head>
+<body>
+
+<main class="meadow" id="meadow">
+    <section class="grid" aria-label="Users">
+
+<article class="task">
+  <span class="pc-deco-host task-host"><span class="pc-lift pc-card-w" style="display:block"><span class="pc-cut pc-sheet pc-card">
+    <span class="pc-card-inlay-w" style="display:block"><span class="pc-card-inlay pc-sheet">
+      <h2>Users</h2>
+      <p>Press the button to load users from a REST API.</p>
+      <span class="task-controls">
+        <span class="pc-lift pc-btn-w"><button type="button" id="load-users" class="pc-cut pc-sheet pc-btn">Load Users</button></span>
+      </span>
+      <!-- сюда JS выводит статус, ошибку или карточки -->
+      <div id="users-output" class="users-output" aria-live="polite"></div>
+    </span></span>
+  </span></span></span>
+  <span class="pc-card-tape"></span><span class="pc-card-badge"></span>
+</article>
+
+    </section>
+</main>
+
+<script src="users.js"></script>
+</body>
+</html>

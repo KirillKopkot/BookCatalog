@@ -1,0 +1,73 @@
+/* Стили страницы Users: раскладка и фон как в register.css.
+   Вид компонентов (кнопки, карточка) берётся из design/bundle.css. */
+
+:root {
+    --sky: #2F6F8F;
+    --sky-deep: #245A75;
+    --paper: #EFE6D2;
+    --paper-light: #F8F2E3;
+    --paper-shade: #DCCFB0;
+    --sun: #F2C230;
+    --ink: #1E2A6B;
+    --leaf: #5B7B2F;
+    --leaf-deep: #41591F;
+    --kraft: #C9A66B;
+    --space-4: 24px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background-color: var(--paper-light);
+    background-image: var(--pc-grain);
+    color: var(--ink);
+    font: 500 16px/1.4 var(--pc-body);
+}
+
+.meadow {
+    margin-top: var(--space-4);
+    padding: 48px var(--space-4) 48px;
+    background-color: var(--paper);
+    min-height: 100vh;
+}
+
+/* широкая карточка по центру */
+.grid { max-width: 1128px; margin: 0 auto; }
+
+.task { position: relative; padding: var(--space-4); }
+.task-host { width: 100%; }
+.task .pc-card-w { width: 100%; }
+.task h2 { margin: 0 0 8px; font: 400 28px/32px var(--pc-display); color: var(--ink); }
+.task p { margin: 0 0 16px; font: 500 15px/22px var(--pc-body); color: var(--ink); }
+
+.task-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 8px; }
+.task .pc-btn { min-width: 0; }
+
+/* блок вывода: статус, ошибка или список карточек */
+.users-output { margin-top: 16px; color: var(--ink); font-weight: 700; }
+.users-output:empty { display: none; }
+.users-error { color: #9A2B14; }
+
+/* сетка карточек пользователей */
+.users-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+.user-card {
+    padding: 16px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.user-card h3 { margin: 0 0 8px; font: 400 20px/24px var(--pc-display); }
+.user-card p { margin: 0 0 4px; font: 500 15px/22px var(--pc-body); }
+.user-card p:last-child { margin-bottom: 0; }
+
+@media (max-width: 760px) {
+    .meadow { padding-left: 16px; padding-right: 16px; }
+    .task { padding: 20px; }
+}
