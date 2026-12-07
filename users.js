@@ -1,13 +1,11 @@
-// Загрузка пользователей из REST API через fetch() + async/await
 const API_URL = 'https://jsonplaceholder.typicode.com/users';
 
 function byId(id) {
     return document.getElementById(id);
 }
 
-// Показать список: каждый пользователь в своей карточке (только textContent)
 function renderUsers(container, users) {
-    container.textContent = ''; // очистка -> повторный клик не дублирует карточки
+    container.textContent = '';
     let list = document.createElement('div');
     list.className = 'users-list';
     for (let i = 0; i < users.length; i++) {
@@ -35,14 +33,11 @@ async function loadUsers() {
     output.textContent = 'Loading users...';
     button.disabled = true;
     try {
-        // Отправляем GET-запрос
         let response = await fetch(API_URL);
         if (!response.ok) {
             throw new Error('server responded with status ' + response.status);
         }
-        // Преобразуем ответ в JSON
         let users = await response.json();
-        // Показываем пользователей
         renderUsers(output, users);
     } catch (err) {
         output.textContent = '';

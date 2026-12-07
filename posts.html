@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="design/bundle.css">
+    <link rel="stylesheet" href="posts.css">
+</head>
+<body>
+
+<main class="meadow" id="meadow">
+    <section class="grid" aria-label="Posts">
+
+<article class="task">
+  <span class="pc-deco-host task-host"><span class="pc-lift pc-card-w" style="display:block"><span class="pc-cut pc-sheet pc-card">
+    <span class="pc-card-inlay-w" style="display:block"><span class="pc-card-inlay pc-sheet">
+      <h2>Posts</h2>
+      <p>Enter a post ID from 1 to 100 and press Find Post.</p>
+      <span class="task-controls">
+        <span class="pc-lift pc-field-w"><span class="pc-cut pc-sheet pc-field">
+            <label for="post-id">Post ID (1-100)</label>
+            <span class="pc-input-hole"><input id="post-id" class="pc-input" type="text" inputmode="numeric" autocomplete="off" placeholder="5"></span>
+        </span></span>
+        <span class="post-controls">
+            <span class="pc-lift pc-btn-w"><button type="button" id="find-post" class="pc-cut pc-sheet pc-btn">Find Post</button></span>
+            <span class="pc-lift pc-btn-w v-sky"><button type="button" id="save-post" class="pc-cut pc-sheet pc-btn">Save Post</button></span>
+            <span class="pc-lift pc-btn-w v-paper"><button type="button" id="show-saved" class="pc-cut pc-sheet pc-btn">Show Saved Post</button></span>
+        </span>
+      </span>
+      <div id="post-status" class="post-status" aria-live="polite"></div>
+      <div id="post-error" class="post-error" aria-live="polite"></div>
+      <div id="post-output" class="post-output" aria-live="polite"></div>
+    </span></span>
+  </span></span></span>
+  <span class="pc-card-tape"></span><span class="pc-card-badge"></span>
+</article>
+
+    </section>
+</main>
+
+<script src="posts.js"></script>
+</body>
+</html>

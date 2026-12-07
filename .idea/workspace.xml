@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="" />
+    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/about.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bookinfo.html" beforeDir="false" afterPath="$PROJECT_DIR$/bookinfo.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog.html" beforeDir="false" afterPath="$PROJECT_DIR$/catalog.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/collaboration.html" beforeDir="false" afterPath="$PROJECT_DIR$/collaboration.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/users.html" beforeDir="false" afterPath="$PROJECT_DIR$/users.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/users.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -100,7 +110,9 @@
       <workItem from="1794481188285" duration="7000" />
       <workItem from="1795112063012" duration="917000" />
       <workItem from="1795409693948" duration="7218000" />
-      <workItem from="1795510059976" duration="804000" />
+      <workItem from="1795510059976" duration="2279000" />
+      <workItem from="1795527704406" duration="230000" />
+      <workItem from="1796631478312" duration="2590000" />
     </task>
     <servers />
   </component>
