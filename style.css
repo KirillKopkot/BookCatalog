@@ -10,6 +10,10 @@
     --bk-text-green: #4e800c;
     --bk-card: #dcf8f8;
     --bk-font: Arial, Helvetica, sans-serif;
+    --bk-chrome: var(--bk-yellow); /* фон шапки и подвала */
+    --bk-accent: var(--bk-text);   /* активный пункт меню и заголовок hero */
+    --bk-hero-size: clamp(40px, 8vw, 80px);
+    --bk-toggler-filter: none;
 
     --bs-body-bg: var(--bk-yellow);
     --bs-body-color: var(--bk-text);
@@ -34,6 +38,11 @@ body {
     background-color: var(--bk-blue);
 }
 
+.hero-title {
+    font-size: var(--bk-hero-size);
+    color: var(--bk-accent);
+}
+
 .avatar {
     width: 96px;
     height: 96px;
@@ -49,8 +58,17 @@ body {
 
 .navbar a { color: inherit; }
 
-.site-header .nav-link.active {
+.navbar-toggler-icon { filter: var(--bk-toggler-filter); }
+
+.site-header .theme-toggle {
     color: var(--bk-text);
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding-inline: 12px;
+}
+
+.site-header .nav-link.active {
+    color: var(--bk-accent);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 6px;
@@ -109,12 +127,25 @@ body {
 .stars::before { content: "★★★★★"; }
 
 /* ========== Тема оформления ========== */
-/* шрифт для режима "I hate books" (включается из mood.js) */
-.rubik-broken-fax-regular,
-.rubik-broken-fax-regular .btn,
-.rubik-broken-fax-regular .site-header,
-.rubik-broken-fax-regular .site-footer {
-    font-family: "Rubik Broken Fax", system-ui;
-    font-weight: 400;
-    font-style: normal;
+/* шапка и подвал берут фон из переменной, чтобы тема могла его менять */
+.site-header,
+.site-footer { background-color: var(--bk-chrome); }
+
+/* «Night reading»: класс на body переключает mood.js */
+body.theme-night {
+    --bk-blue: #14213f;
+    --bk-yellow: #f2b84b;
+    --bk-text: #f6ecd6;
+    --bk-text-green: #ffd27a;
+    --bk-card: #1f2f57;
+    --bk-font: Georgia, "Times New Roman", serif;
+    --bk-chrome: #0c1530;
+    --bk-accent: #ffd27a;
+    --bk-hero-size: clamp(48px, 10vw, 104px);
+    --bk-toggler-filter: invert(1);
+
+    --bs-body-bg: var(--bk-chrome);
+    --bs-body-color: var(--bk-text);
+    --bs-body-font-family: var(--bk-font);
+    --bs-secondary-rgb: 214, 201, 170; /* цвет .text-secondary */
 }

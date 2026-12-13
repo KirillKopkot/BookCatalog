@@ -1,34 +1,43 @@
-let LOVE = {
-    bg: 'bg-bk-blue',
-    hero: '<h1 class="display-1 fw-bold mb-3">I love Books</h1>' +
-          '<p class="fs-5 text-secondary mb-0">booksbooksbooks</p>',
-    image: '<img class="img-fluid d-block mx-auto rounded-5 w-100 object-fit-cover" style="max-height: 440px"' +
-           ' src="img/RIPAMONTI · Home · Shopify.jpg" alt="RIPAMONTI">'
+// Две темы главной страницы: «Day» и «Night reading».
+// Цвета, шрифты и размеры заданы в style.css (body.theme-night);
+// здесь только класс на body, картинка и тексты hero.
+const THEME_KEY = 'booknest-theme';
+
+const THEMES = {
+    day: {
+        title: 'I love Books',
+        text: 'booksbooksbooks',
+        image: 'img/RIPAMONTI · Home · Shopify.jpg',
+        alt: 'RIPAMONTI',
+        button: 'Night mode' // кнопка называет тему, на которую переключит
+    },
+    night: {
+        title: 'One more chapter',
+        text: 'The lamp is on, the day is over. Time to read a good book.',
+        image: 'img/books.jpg',
+        alt: 'Bookshelves full of books',
+        button: 'Day mode'
+    }
 };
 
-let HATE = {
-    bg: 'bg-white',
-    hero: '<h1 class="display-1 fw-bold mb-3">I hate Books</h1>' +
-          '<p class="fs-5 text-secondary mb-0">hatehatehate</p>',
-    image: '<img class="img-fluid d-block mx-auto rounded-5 w-100 object-fit-cover" style="max-height: 440px"' +
-           ' src="img/Nostalgic Computer Error Aesthetic.jpg" alt="Nostalgic Computer Error">'
-};
+const themeButton = document.getElementById('theme-btn');
 
-let hateMode = false;
-
-function updatePage(data) {
-    let hero = document.getElementById('hero');
-    let image = document.getElementById('hero-image');
-    document.body.classList.toggle('rubik-broken-fax-regular', data === HATE);
-    hero.className = data.bg + ' text-center py-5 px-3';
-    hero.innerHTML = data.hero;
-    image.className = data.bg + ' pb-4 px-3';
-    image.innerHTML = data.image;
-    document.getElementById('bestsellers').className = data.bg + ' py-4 px-3 px-md-5';
+function applyTheme(name) {
+    const theme = THEMES[name];
+    document.body.classList.toggle('theme-night', name === 'night');
+    document.getElementById('hero-title').textContent = theme.title;
+    document.getElementById('hero-text').textContent = theme.text;
+    const image = document.getElementById('hero-img');
+    image.src = theme.image;
+    image.alt = theme.alt;
+    themeButton.textContent = theme.button;
 }
 
-function changeMood() {
-    hateMode = !hateMode;
-    updatePage(hateMode ? HATE : LOVE);
-    document.getElementById('mood-btn').textContent = hateMode ? 'Back to love' : 'Change mood';
-}
+themeButton.addEventListener('click', () => {
+    const next = document.body.classList.contains('theme-night') ? 'day' : 'night';
+    applyTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+});
+
+// Восстанавливаем выбор при загрузке; по умолчанию — светлая тема.
+applyTheme(localStorage.getItem(THEME_KEY) === 'night' ? 'night' : 'day');
