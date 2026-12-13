@@ -11,22 +11,22 @@ function createElement(tag, className, text) {
 
 // Возвращает карточку книги: ссылку на bookinfo.html?id=<id>.
 function createBookCard(book) {
-    const card = createElement('a', 'card h-100 text-decoration-none text-reset border-bk-yellow bg-bk-card');
+    const card = createElement('a', 'book-card');
     card.href = 'bookinfo.html?id=' + encodeURIComponent(book.id);
 
-    const cover = createElement('div', 'ratio ratio-1x1 card-img-top bg-secondary-subtle');
+    const cover = createElement('div', 'book-card__cover');
     if (book.cover) {
-        const image = createElement('img', 'object-fit-contain');
+        const image = createElement('img', '');
         image.src = book.cover;
         image.alt = book.title;
         cover.append(image);
     }
 
-    const body = createElement('div', 'card-body');
+    const body = createElement('div', 'book-card__body');
     body.append(
-        createElement('p', 'card-title fw-bold', book.title),
-        createElement('p', 'card-subtitle mb-1 small', book.author),
-        createElement('p', 'card-text small text-bk-green', book.genre)
+        createElement('p', 'book-card__title', book.title),
+        createElement('p', 'book-card__author', book.author),
+        createElement('p', 'book-card__genre', book.genre)
     );
 
     card.append(cover, body);

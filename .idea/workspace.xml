@@ -1,27 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/about.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bookinfo.html" beforeDir="false" afterPath="$PROJECT_DIR$/bookinfo.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog.html" beforeDir="false" afterPath="$PROJECT_DIR$/catalog.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/collaboration.html" beforeDir="false" afterPath="$PROJECT_DIR$/collaboration.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/js-tasks.css" beforeDir="false" afterPath="$PROJECT_DIR$/old/js-tasks.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/js-tasks.html" beforeDir="false" afterPath="$PROJECT_DIR$/old/js-tasks.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/page-tags.js" beforeDir="false" afterPath="$PROJECT_DIR$/old/page-tags.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/posts.css" beforeDir="false" afterPath="$PROJECT_DIR$/old/posts.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/posts.html" beforeDir="false" afterPath="$PROJECT_DIR$/old/posts.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/posts.js" beforeDir="false" afterPath="$PROJECT_DIR$/old/posts.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/profile.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tasks.js" beforeDir="false" afterPath="$PROJECT_DIR$/old/tasks.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/users.css" beforeDir="false" afterPath="$PROJECT_DIR$/old/users.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/users.html" beforeDir="false" afterPath="$PROJECT_DIR$/old/users.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/old/users.js" afterDir="false" />
-    </list>
+    <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -124,7 +104,7 @@
       <workItem from="1795527704406" duration="230000" />
       <workItem from="1796631478312" duration="2590000" />
       <workItem from="1796635137825" duration="487000" />
-      <workItem from="1797172792547" duration="4700000" />
+      <workItem from="1797172792547" duration="5014000" />
     </task>
     <servers />
   </component>

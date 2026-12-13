@@ -65,9 +65,36 @@ body {
 /* ========== Карточки ========== */
 .bg-bk-card { background-color: var(--bk-card); }
 
-.badge-new {
-    background-color: var(--bk-red);
+.book-card,
+.book-card:hover {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--bk-yellow);
+    border-radius: 6px;
+    background-color: var(--bk-card);
+    color: var(--bk-text);
+    text-decoration: none;
 }
+
+.book-card__cover {
+    aspect-ratio: 1;
+    background-color: #d9d9d9; /* серая заглушка, если обложки нет */
+}
+
+.book-card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.book-card__body { padding: 16px; }
+.book-card__body p { margin: 0 0 4px; }
+.book-card__title { font-weight: 700; }
+.book-card__author,
+.book-card__genre { font-size: 14px; }
+.book-card__genre { color: var(--bk-text-green); }
 
 /* ========== Тема оформления ========== */
 /* шрифт для режима "I hate books" (включается из mood.js) */
