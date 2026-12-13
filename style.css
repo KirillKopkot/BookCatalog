@@ -96,6 +96,18 @@ body {
 .book-card__genre { font-size: 14px; }
 .book-card__genre { color: var(--bk-text-green); }
 
+/* звёзды рейтинга: закрашенная часть задаётся переменной --rating (от 0 до 5) */
+.stars {
+    display: inline-block;
+    font-size: 24px;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--bk-yellow) calc(var(--rating) * 20%), #fff 0);
+    background-clip: text;
+    color: transparent;
+}
+
+.stars::before { content: "★★★★★"; }
+
 /* ========== Тема оформления ========== */
 /* шрифт для режима "I hate books" (включается из mood.js) */
 .rubik-broken-fax-regular,
