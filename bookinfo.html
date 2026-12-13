@@ -10,23 +10,25 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-md fixed-top bg-bk-yellow">
+<nav class="navbar navbar-expand-md fixed-top bg-bk-yellow site-header">
     <div class="container-fluid px-md-4">
-        <a class="navbar-brand fw-bold" href="index.html">LOGO</a>
+        <a class="navbar-brand fw-bold" href="index.html">BookNest</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-md-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="my-books.html">My Books</a></li>
                 <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                 <li class="nav-item"><a class="nav-link" href="collaboration.html">Collaboration</a></li>
-                <li class="nav-item"><a class="nav-link" href="js-tasks.html">JS Tasks</a></li>
-                <li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
-                <li class="nav-item"><a class="nav-link" href="posts.html">Posts</a></li>
             </ul>
-            <a class="nav-link text-nowrap" href="profile.html">Login/Profile</a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            </ul>
         </div>
     </div>
 </nav>
@@ -46,15 +48,11 @@
 </section>
 </main>
 
-<footer class="bg-bk-yellow border-top border-dark py-3 px-3 px-md-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-    <div class="fw-bold">LOGO</div>
+<footer class="site-footer bg-bk-yellow border-top border-dark py-3 px-3 px-md-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div class="fw-bold">BookNest</div>
     <div class="text-secondary small">books.example@gmail.com</div>
+    <div class="text-secondary small">© 2026 Kirill Kopkot</div>
 </footer>
-
-<aside class="author-plate position-fixed bottom-0 end-0 m-3 px-3 py-2 rounded">
-    <p class="fw-bold mb-0">Author: Kirill Kopkot</p>
-    <p class="text-secondary mb-0">books.example@gmail.com</p>
-</aside>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

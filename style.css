@@ -1,17 +1,22 @@
 /* Theme overrides on top of Bootstrap 5 (Frutiger Aero palette) */
+
+/* ========== Переменные ========== */
 :root {
     --bk-blue: #59a9ea;
     --bk-green: #71ab23;
     --bk-yellow: #fbb905;
     --bk-red: #d55e0f;
+    --bk-text: #111;
     --bk-text-green: #4e800c;
     --bk-card: #dcf8f8;
+    --bk-font: Arial, Helvetica, sans-serif;
 
     --bs-body-bg: var(--bk-yellow);
-    --bs-body-color: #111;
-    --bs-body-font-family: Arial, Helvetica, sans-serif;
+    --bs-body-color: var(--bk-text);
+    --bs-body-font-family: var(--bk-font);
 }
 
+/* ========== Общие стили ========== */
 body {
     padding-top: 72px; /* room for the fixed navbar */
 }
@@ -19,30 +24,14 @@ body {
 .bg-bk-blue { background-color: var(--bk-blue); }
 .bg-bk-green { background-color: var(--bk-green); }
 .bg-bk-yellow { background-color: var(--bk-yellow); }
-.bg-bk-card { background-color: var(--bk-card); }
 .text-bk-green { color: var(--bk-text-green); }
 .border-bk-yellow { border-color: var(--bk-yellow) !important; }
 
-.navbar a { color: inherit; }
-
-.badge-new {
-    background-color: var(--bk-red);
-}
-
 /* sticky titles stay below the fixed navbar */
-.
-
-sticky-title {
+.sticky-title {
     top: 56px;
     z-index: 5;
     background-color: var(--bk-blue);
-}
-
-.author-plate {
-    z-index: 1030;
-    background-color: var(--bk-card);
-    border: 2px solid var(--bk-yellow);
-    font-size: 13px;
 }
 
 .avatar {
@@ -51,10 +40,41 @@ sticky-title {
     object-fit: cover;
 }
 
+/* ========== Шапка ========== */
+/* шрифт и цвет шапки и подвала заданы явно: на register.html у body свои (register.css) */
+.site-header {
+    font: 400 16px/1.5 var(--bk-font);
+    color: var(--bk-text);
+}
+
+.navbar a { color: inherit; }
+
+.site-header .nav-link.active {
+    color: var(--bk-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ========== Подвал ========== */
+.site-footer {
+    font: 400 16px/1.5 var(--bk-font);
+    color: var(--bk-text);
+}
+
+/* ========== Карточки ========== */
+.bg-bk-card { background-color: var(--bk-card); }
+
+.badge-new {
+    background-color: var(--bk-red);
+}
+
+/* ========== Тема оформления ========== */
 /* шрифт для режима "I hate books" (включается из mood.js) */
 .rubik-broken-fax-regular,
 .rubik-broken-fax-regular .btn,
-.rubik-broken-fax-regular .navbar {
+.rubik-broken-fax-regular .site-header,
+.rubik-broken-fax-regular .site-footer {
     font-family: "Rubik Broken Fax", system-ui;
     font-weight: 400;
     font-style: normal;
