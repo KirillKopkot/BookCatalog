@@ -88,3 +88,41 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
+
+/* ========== Open Library ========== */
+.catalog--external {
+    border-top: 2px solid var(--bk-yellow);
+}
+
+.catalog--external h2 {
+    margin-bottom: 16px;
+    font-size: 24px;
+}
+
+.filters__button {
+    align-self: flex-end;
+    min-height: 40px;
+}
+
+/* на узком экране панель стоит в столбик, и кнопка растягивается на всю ширину */
+@media (max-width: 575.98px) {
+    .filters__button {
+        align-self: stretch;
+    }
+}
+
+.ol-status {
+    text-align: center;
+    font-size: 20px;
+}
+
+/* кнопка прижата к низу карточки, чтобы в ряду они стояли ровно */
+.catalog--external .book-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.catalog--external .book-card__body button { margin-top: auto !important; }
+.book-card__note { font-size: 14px; font-weight: 700; }
+.book-card__note:empty { display: none; }
