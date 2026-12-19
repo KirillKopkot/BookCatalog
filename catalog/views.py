@@ -10,7 +10,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .models import Book, Genre, Profile, Review
+from .models import Book, Genre, Profile, Review, UserBook
 
 # Допустимые значения параметра sort -> поле сортировки.
 # Год и рейтинг — от большего к меньшему (как в подписях на странице), название — по алфавиту.
@@ -129,6 +129,112 @@ def book_reviews(request, book_id):
 
     review = Review.objects.create(book=book, user=request.user, rating=rating, text=text)
     return JsonResponse(review_to_dict(review), status=201)
+
+
+# ---------- My Books (только для вошедшего пользователя) ----------
+
+def user_book_to_dict(book):
+    return {
+        'id': book.id,
+        'title': book.title,
+        'author_name': book.author_name,
+        'year': book.year,
+        'genre': book.genre.name if book.genre else None,
+        'cover': book.cover,
+        'note': book.note,
+        'source': book.source,
+        'created_at': book.created_at.isoformat(),
+    }
+
+
+# Проверяет данные новой книги. Возвращает (значения для создания, ошибки по полям).
+def validate_user_book(data):
+    errors = {}
+    title = text_field(data, 'title')
+    author_name = text_field(data, 'author_name')
+    cover = text_field(data, 'cover')
+    note = text_field(data, 'note')
+    source = data.get('source', 'manual')
+
+    if title == '':
+        errors['title'] = 'Enter the title.'
+    elif len(title) > 200:
+        errors['title'] = 'Title must be at most 200 characters.'
+    if author_name == '':
+        errors['author_name'] = 'Enter the author.'
+    elif len(author_name) > 200:
+        errors['author_name'] = 'Author must be at most 200 characters.'
+    if len(cover) > 300:
+        errors['cover'] = 'Cover path must be at most 300 characters.'
+    if len(note) > 300:
+        errors['note'] = 'Review must be at most 300 characters.'
+    if source not in dict(UserBook.SOURCE_CHOICES):
+        errors['source'] = 'Source must be "manual" or "openlibrary".'
+
+    # Год необязателен: пусто/None -> без года.
+    year = data.get('year')
+    if year in (None, ''):
+        year = None
+    elif isinstance(year, bool) or not (isinstance(year, int) or
+                                        (isinstance(year, str) and year.strip().isdigit())):
+        errors['year'] = 'Enter a valid year.'
+    else:
+        year = int(year)
+        if not 1 <= year <= date.today().year:
+            errors['year'] = f'Enter a year from 1 to {date.today().year}.'
+
+    # Жанр необязателен; если указан, должен существовать.
+    genre = data.get('genre')
+    if genre in (None, ''):
+        genre = None
+    else:
+        valid_id = isinstance(genre, int) and not isinstance(genre, bool) or \
+            (isinstance(genre, str) and genre.strip().isdigit())
+        genre = Genre.objects.filter(pk=int(genre)).first() if valid_id else None
+        if genre is None:
+            errors['genre'] = 'Choose a genre from the list.'
+
+    values = {'title': title, 'author_name': author_name, 'year': year, 'genre': genre,
+              'cover': cover, 'note': note, 'source': source}
+    return values, errors
+
+
+# GET /api/my-books/ — книги текущего пользователя (только его).
+# POST /api/my-books/ — добавить книгу.
+@require_http_methods(['GET', 'POST'])
+def my_books(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Log in to use My Books'}, status=401)
+
+    if request.method == 'GET':
+        books = UserBook.objects.filter(user=request.user).select_related('genre')
+        return JsonResponse([user_book_to_dict(b) for b in books], safe=False)
+
+    data = read_json(request)
+    if data is None:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    values, errors = validate_user_book(data)
+    if errors:
+        return JsonResponse({'errors': errors}, status=400)
+
+    duplicate = UserBook.objects.filter(
+        user=request.user, title__iexact=values['title'], author_name__iexact=values['author_name'])
+    if duplicate.exists():
+        return JsonResponse({'error': 'Already in My Books'}, status=400)
+
+    book = UserBook.objects.create(user=request.user, **values)
+    return JsonResponse(user_book_to_dict(book), status=201)
+
+
+# DELETE /api/my-books/<id>/ — удалить свою книгу; чужая или несуществующая — 404.
+@require_http_methods(['DELETE'])
+def my_book_delete(request, book_id):
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Log in to use My Books'}, status=401)
+    deleted, _ = UserBook.objects.filter(pk=book_id, user=request.user).delete()
+    if not deleted:
+        return JsonResponse({'error': 'Book not found'}, status=404)
+    return JsonResponse({'ok': True})
 
 
 # ---------- Авторизация (сессии Django) ----------

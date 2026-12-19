@@ -1,14 +1,12 @@
-// Страница «My Books»: книги, которые добавил текущий пользователь.
-// Списки хранятся в localStorage (js/my-books-storage.js).
-// На шаге с Django книги будут храниться в базе и приходить через fetch
-// только для вошедшего пользователя.
-let user = null; // username вошедшего пользователя (из /api/me/)
+// Страница «My Books»: книги текущего пользователя хранятся на сервере (/api/my-books/).
 const form = document.getElementById('book-form');
 const bookList = document.getElementById('my-books-list');
 const emptyMessage = document.getElementById('no-my-books');
 const formStatus = document.getElementById('book-form-status');
 
 // ---------- список ----------
+
+const SOURCE_LABELS = { manual: 'Added manually', openlibrary: 'Open Library' };
 
 function createMyBookCard(book) {
     const card = createElement('article', 'book-card');
@@ -24,33 +22,50 @@ function createMyBookCard(book) {
     const button = createElement('button', 'btn btn-dark btn-sm mt-2', 'Remove');
     button.type = 'button';
     button.setAttribute('aria-label', 'Remove ' + book.title);
-    button.addEventListener('click', () => {
-        // Список читается заново: его могли изменить в другой вкладке.
-        storeMyBooks(user, loadMyBooks(user).filter(saved => !isSameBook(saved, book)));
+    button.addEventListener('click', async () => {
+        button.disabled = true;
         formStatus.textContent = '';
-        showMyBooks();
+        try {
+            await apiSend('/api/my-books/' + book.id + '/', 'DELETE');
+        } catch (error) {
+            // 404 — книги уже нет (например, удалена в другой вкладке): карточку всё равно убираем.
+            if (error.status !== 404) {
+                formStatus.textContent = 'Could not remove the book. ' + error.message;
+                button.disabled = false;
+                return;
+            }
+        }
+        card.remove();
+        emptyMessage.hidden = bookList.children.length > 0;
     });
 
     const body = createElement('div', 'book-card__body book-card__body--actions');
     body.append(
         createElement('p', 'book-card__title', book.title),
-        createElement('p', 'book-card__author', book.author || 'Unknown author'),
+        createElement('p', 'book-card__author', book.author_name || 'Unknown author'),
         createElement('p', 'book-card__genre', book.year ? String(book.year) : 'Year unknown'),
-        createElement('p', 'book-card__author', 'Source: ' + book.source)
+        createElement('p', 'book-card__author', 'Source: ' + (SOURCE_LABELS[book.source] || book.source))
     );
     // Жанр и отзыв есть только у книг, добавленных через форму.
     if (book.genre) body.append(createElement('p', 'book-card__author', 'Genre: ' + book.genre));
-    if (book.review) body.append(createElement('p', 'book-card__author fst-italic', book.review));
+    if (book.note) body.append(createElement('p', 'book-card__author fst-italic', book.note));
     body.append(button);
 
     card.append(cover, body);
     return card;
 }
 
-function showMyBooks() {
-    const books = loadMyBooks(user);
-    bookList.replaceChildren(...books.map(createMyBookCard));
-    emptyMessage.hidden = books.length > 0;
+// Загружает список с сервера и показывает его.
+async function showMyBooks() {
+    bookList.replaceChildren(createSpinner());
+    emptyMessage.hidden = true;
+    try {
+        const books = await apiGet('/api/my-books/');
+        bookList.replaceChildren(...books.map(createMyBookCard));
+        emptyMessage.hidden = books.length > 0;
+    } catch (error) {
+        bookList.replaceChildren(createErrorMessage('Could not load your books. ' + error.message));
+    }
 }
 
 // ---------- форма «Add a book» ----------
@@ -82,7 +97,7 @@ function initForm() {
     apiGet('/api/genres/')
         .then(genres => {
             for (const genre of genres) {
-                form.elements.genre.add(new Option(genre.name, genre.name));
+                form.elements.genre.add(new Option(genre.name, genre.id));
             }
         })
         .catch(error => {
@@ -96,7 +111,10 @@ function initForm() {
         });
     }
 
-    form.addEventListener('submit', event => {
+    // Поля формы -> имена полей в ответе сервера.
+    const SERVER_FIELDS = { title: 'title', author: 'author_name', year: 'year', genre: 'genre', review: 'note' };
+
+    form.addEventListener('submit', async event => {
         event.preventDefault();
 
         const invalid = Object.keys(CHECKS).filter(name => !checkField(name));
@@ -107,25 +125,39 @@ function initForm() {
         }
 
         const value = name => form.elements[name].value.trim();
-        const book = {
-            title: value('title'),
-            author: value('author'),
-            year: Number(value('year')),
-            genre: value('genre'),
-            review: value('review'),
-            cover: '',
-            source: 'Added manually'
-        };
-
-        const books = loadMyBooks(user);
-        if (books.some(saved => isSameBook(saved, book))) {
-            formStatus.textContent = 'This book is already in your list.';
-            return;
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        formStatus.textContent = '';
+        try {
+            const book = await apiSend('/api/my-books/', 'POST', {
+                title: value('title'),
+                author_name: value('author'),
+                year: Number(value('year')),
+                genre: Number(value('genre')),
+                note: value('review'),
+                cover: '',
+                source: 'manual'
+            });
+            form.reset();
+            formStatus.textContent = 'Book added.';
+            bookList.querySelector('.alert')?.remove();
+            bookList.prepend(createMyBookCard(book));
+            emptyMessage.hidden = true;
+        } catch (error) {
+            // Ошибки по полям показываем под полями, остальные — в строке статуса.
+            let shown = false;
+            for (const name in SERVER_FIELDS) {
+                const message = error.errors && error.errors[SERVER_FIELDS[name]];
+                if (message) {
+                    form.elements[name].classList.add('is-invalid');
+                    document.getElementById('book-' + name + '-error').textContent = message;
+                    shown = true;
+                }
+            }
+            formStatus.textContent = shown ? '' : error.message;
+        } finally {
+            button.disabled = false;
         }
-        storeMyBooks(user, [...books, book]);
-        form.reset();
-        formStatus.textContent = 'Book added.';
-        showMyBooks();
     });
 }
 

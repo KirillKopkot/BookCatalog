@@ -3,24 +3,13 @@
   <component name="ChangeListManager">
     <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/catalog/api_urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/api_urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/catalog/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/about.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/bookinfo.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/bookinfo.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/catalog.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/catalog.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/collaboration.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/collaboration.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/js/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/api.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/js/bookinfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/bookinfo.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/js/my-books-storage.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/my-books-storage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/my-books-storage.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/js/my-books.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/my-books.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/js/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/profile.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/openlibrary.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/openlibrary.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/my-books.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/my-books.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/profile.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/register.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/register.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,7 +115,7 @@
       <workItem from="1796635137825" duration="487000" />
       <workItem from="1797172792547" duration="7466000" />
       <workItem from="1797438612995" duration="20000" />
-      <workItem from="1797668598248" duration="5832000" />
+      <workItem from="1797668598248" duration="7267000" />
     </task>
     <servers />
   </component>

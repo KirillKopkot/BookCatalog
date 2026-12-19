@@ -1,5 +1,5 @@
 // Блок «Find more in Open Library»: поиск через публичный Open Library Search API.
-// Использует createElement из js/render.js и функции из js/my-books-storage.js.
+// Использует createElement из js/render.js и apiGet/apiSend из js/api.js.
 const OL_SEARCH_URL = 'https://openlibrary.org/search.json?limit=12&fields=key,title,author_name,first_publish_year,cover_i&q=';
 const OL_COVER_URL = 'https://covers.openlibrary.org/b/id/';
 
@@ -10,22 +10,29 @@ const olSpinner = document.getElementById('ol-spinner');
 const olMessage = document.getElementById('ol-message');
 const olGrid = document.getElementById('ol-grid');
 
+const UNKNOWN_AUTHOR = 'Unknown author'; // сервер требует автора
 let olLastRequest = 0; // ответ на устаревший запрос не должен перезаписать новый
 
 // ---------- сохранение в My Books ----------
 
-// Возвращает false, если пользователь не зарегистрирован.
-function saveToMyBooks(book) {
-    const user = getCurrentUser();
-    if (user === null) return false;
+// Ключ книги для сравнения: так же сервер ищет повтор (название + автор, без учёта регистра).
+function bookKey(title, author) {
+    return (title + '|' + author).toLowerCase();
+}
 
-    // На шаге с Django здесь будет fetch POST на сервер вместо localStorage.
-    const books = loadMyBooks(user);
-    if (!books.some(saved => isSameBook(saved, book))) {
-        books.push(book);
-        storeMyBooks(user, books);
+// Ключи книг, которые уже есть в My Books пользователя (заполняется перед показом результатов).
+let savedKeys = new Set();
+
+async function loadSavedKeys() {
+    savedKeys = new Set();
+    const user = await pageReady;
+    if (user === null) return;
+    try {
+        const books = await apiGet('/api/my-books/');
+        savedKeys = new Set(books.map(saved => bookKey(saved.title, saved.author_name)));
+    } catch (error) {
+        console.error(error); // без списка кнопки просто будут активны, повтор отклонит сервер
     }
-    return true;
 }
 
 // ---------- карточки результатов ----------
@@ -60,21 +67,43 @@ function createOpenLibraryCard(doc) {
         button.disabled = true;
     }
 
-    const user = getCurrentUser();
-    if (user !== null && loadMyBooks(user).some(saved => isSameBook(saved, book))) markAdded();
+    const key = bookKey(book.title, book.author || UNKNOWN_AUTHOR);
+    if (savedKeys.has(key)) markAdded();
 
-    button.addEventListener('click', () => {
-        if (saveToMyBooks(book)) {
+    button.addEventListener('click', async () => {
+        note.replaceChildren();
+        if (currentUser === null) {
+            const link = createElement('a', '', 'Log in to save books');
+            link.href = 'login.html';
+            note.append(link);
+            return;
+        }
+        button.disabled = true;
+        try {
+            await apiSend('/api/my-books/', 'POST', {
+                title: book.title,
+                author_name: book.author || UNKNOWN_AUTHOR,
+                year: book.year,
+                cover: book.cover,
+                source: 'openlibrary'
+            });
+            savedKeys.add(key);
             markAdded();
-        } else {
-            note.textContent = 'Register to save books';
+        } catch (error) {
+            if (error.message === 'Already in My Books') {
+                savedKeys.add(key);
+                markAdded();
+            } else {
+                note.textContent = 'Could not save the book. ' + (error.errors ? 'Its data is not valid.' : error.message);
+                button.disabled = false;
+            }
         }
     });
 
     const body = createElement('div', 'book-card__body book-card__body--actions');
     body.append(
         createElement('p', 'book-card__title', book.title),
-        createElement('p', 'book-card__author', book.author || 'Unknown author'),
+        createElement('p', 'book-card__author', book.author || UNKNOWN_AUTHOR),
         createElement('p', 'book-card__genre', book.year ? String(book.year) : 'Year unknown'),
         button,
         note
@@ -100,6 +129,8 @@ async function searchOpenLibrary(query) {
         const data = await response.json();
         if (request !== olLastRequest) return;
 
+        await loadSavedKeys();
+        if (request !== olLastRequest) return;
         olGrid.replaceChildren(...data.docs.map(createOpenLibraryCard));
         if (data.docs.length === 0) olMessage.textContent = 'No books found';
     } catch (error) {
