@@ -1,3 +1,6 @@
+venv/
+db.sqlite3
+__pycache__/
 .idea/book_catalog.iml
 .idea/modules.xml
 .idea/vcs.xml
