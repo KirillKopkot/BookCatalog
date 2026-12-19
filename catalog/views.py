@@ -237,6 +237,17 @@ def my_book_delete(request, book_id):
     return JsonResponse({'ok': True})
 
 
+# Любой неизвестный адрес /api/... — JSON-ошибка 404 вместо HTML-страницы.
+def api_not_found(request, path=''):
+    return JsonResponse({'error': 'API endpoint not found'}, status=404)
+
+
+# Ответ на неверный или отсутствующий CSRF-токен (settings.CSRF_FAILURE_VIEW): JSON 403.
+def csrf_failure(request, reason=''):
+    return JsonResponse(
+        {'error': 'Security token is missing or expired. Reload the page and try again.'}, status=403)
+
+
 # ---------- Авторизация (сессии Django) ----------
 
 # GET /api/csrf/ — ставит cookie csrftoken; фронтенд вызывает её в начале каждой страницы.
@@ -353,13 +364,15 @@ def register(request):
 # POST /api/login/ — вход по username и password.
 @require_POST
 def login_view(request):
-    data = read_json(request) or {}
+    data = read_json(request)
+    if data is None:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
     username = text_field(data, 'username')
     password = data.get('password', '')
     user = authenticate(request, username=username,
                         password=password if isinstance(password, str) else '')
     if user is None:
-        return JsonResponse({'error': 'Wrong username or password'}, status=400)
+        return JsonResponse({'error': 'Wrong username or password'}, status=401)
     login(request, user)
     return JsonResponse(user_to_dict(user))
 

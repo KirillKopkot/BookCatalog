@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'catalog',
 ]
 
+# Ошибка CSRF для запросов к API возвращается в виде JSON (frontend показывает её текст).
+CSRF_FAILURE_VIEW = 'catalog.views.csrf_failure'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

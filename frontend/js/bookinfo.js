@@ -44,7 +44,7 @@ async function loadBook() {
         loadReviews();
         showReviewForm();
     } catch (error) {
-        if (error.message === 'Book not found') {
+        if (error.status === 404 || error.message === 'Book not found') {
             showProblem('Book not found');
         } else {
             showProblem('Could not load the book', error.message);

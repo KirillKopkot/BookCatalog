@@ -11,6 +11,16 @@ function getCookie(name) {
     return '';
 }
 
+// Понятный текст для ответа без поля error (например, 405 или 500 от сервера).
+function statusMessage(status) {
+    if (status === 401) return 'Please log in first.';
+    if (status === 403) return 'Access denied. Reload the page and try again.';
+    if (status === 404) return 'Not found.';
+    if (status === 405) return 'This action is not allowed.';
+    if (status >= 500) return 'Server error. Try again later.';
+    return 'Request failed (' + status + ')';
+}
+
 // Разбирает ответ: при коде не 2xx бросает Error с текстом ошибки сервера.
 async function parseResponse(response) {
     let data = null;
@@ -20,7 +30,7 @@ async function parseResponse(response) {
         // Ответ без JSON (например, пустой или страница ошибки) — data остаётся null.
     }
     if (!response.ok) {
-        const error = new Error((data && data.error) || 'Request failed (' + response.status + ')');
+        const error = new Error((data && data.error) || statusMessage(response.status));
         error.status = response.status;           // код ответа, например 401
         error.errors = (data && data.errors) || null; // ошибки по полям (регистрация)
         throw error;

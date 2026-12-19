@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 
 from . import views
 
@@ -16,4 +16,5 @@ urlpatterns = [
     path('books/top/', views.book_top),  # выше books/<id>/
     path('books/<int:book_id>/', views.book_detail),
     path('books/<int:book_id>/reviews/', views.book_reviews),
+    re_path(r'^(?P<path>.*)$', views.api_not_found),  # последним: любой другой адрес -> JSON 404
 ]

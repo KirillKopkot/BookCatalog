@@ -162,8 +162,7 @@ function initForm() {
 }
 
 pageReady.then(me => {
-    user = me ? me.username : null;
-    if (user === null) {
+    if (me === null) {
         document.getElementById('guest').hidden = false;
     } else {
         document.getElementById('member').hidden = false;
