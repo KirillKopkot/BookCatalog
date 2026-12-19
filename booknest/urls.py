@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.conf import settings
 from django.contrib import admin
-from django.urls import path, re_path
+from django.urls import include, path, re_path
 from django.views.static import serve
 
 # Папка с готовыми страницами сайта (HTML, CSS, JS, картинки)
@@ -25,8 +25,9 @@ FRONTEND_DIR = settings.BASE_DIR / 'frontend'
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # Маршруты API (/api/...) добавляем СЮДА, выше правил для frontend:
+    # Маршруты API — выше правил для frontend:
     # Django берёт первый подходящий маршрут, а правило ниже подходит к любому адресу.
+    path('api/', include('catalog.api_urls')),
 
     # РЕЖИМ РАЗРАБОТКИ: Django сам отдаёт файлы из frontend/ через django.views.static.serve.
     # На настоящем сервере это делает nginx, а не Django.
