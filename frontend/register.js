@@ -1,7 +1,5 @@
 function byId(id) { return document.getElementById(id); }
 
-const PROFILE_KEY = 'userProfile';
-
 // Каждая функция проверки возвращает текст ошибки или '' если всё верно
 function validateUsername() {
     if (byId('username').value.trim().length < 3) return 'Username must be at least 3 characters.';
@@ -73,22 +71,50 @@ for (let name in CHECKS) {
     });
 }
 
-// Проверка при отправке
-byId('reg-form').addEventListener('submit', function (e) {
+// Поля формы -> имена полей в ответе сервера (у года они разные).
+const SERVER_FIELDS = { username: 'username', email: 'email', password: 'password', year: 'birth_year' };
+
+// Показывает ошибку сервера под нужным полем.
+function showServerError(name, message) {
+    byId(name + '-err').textContent = message;
+    byId(name).classList.add('is-invalid');
+    byId(name).classList.remove('is-valid');
+}
+
+// Проверка при отправке: сначала те же проверки в браузере, затем запрос на сервер.
+byId('reg-form').addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!validateAll()) return;
 
-    // Пароль в localStorage не кладём: хранить его нужно только на сервере.
-    let user = {
-        username: byId('username').value.trim(),
-        email: byId('email').value.trim(),
-        birthYear: Number(byId('year').value.trim())
-    };
+    const button = byId('reg-form').querySelector('button[type="submit"]');
+    const formError = byId('form-error');
+    formError.hidden = true;
+    button.disabled = true;
 
-    // TODO (шаг с Django): здесь будет fetch POST на сервер, например
-    // fetch('/api/register/', { method: 'POST', headers: {'Content-Type': 'application/json'},
-    //     body: JSON.stringify({...user, password: byId('password').value}) })
-    // Пока сохраняем пользователя в localStorage.
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(user));
-    window.location.href = 'profile.html';
+    try {
+        await pageReady; // csrf-cookie уже поставлена
+        await apiSend('/api/register/', 'POST', {
+            username: byId('username').value.trim(),
+            email: byId('email').value.trim(),
+            password: byId('password').value,
+            birth_year: byId('year').value.trim()
+        });
+        window.location.href = 'profile.html'; // сервер уже выполнил вход
+    } catch (error) {
+        let shown = false;
+        for (const name in SERVER_FIELDS) {
+            const message = error.errors && error.errors[SERVER_FIELDS[name]];
+            if (message) {
+                showServerError(name, message);
+                shown = true;
+            }
+        }
+        if (shown) {
+            document.querySelector('#reg-form .is-invalid').focus();
+        } else {
+            formError.textContent = error.message;
+            formError.hidden = false;
+        }
+        button.disabled = false;
+    }
 });

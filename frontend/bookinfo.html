@@ -25,10 +25,7 @@
                 <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                 <li class="nav-item"><a class="nav-link" href="collaboration.html">Collaboration</a></li>
             </ul>
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-                <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
-            </ul>
+            <ul class="navbar-nav" id="auth-nav"></ul>
         </div>
     </div>
 </nav>
@@ -61,29 +58,11 @@
 
         <section class="mt-5" style="max-width: 800px">
             <h2 class="fs-4 mb-3">Reviews</h2>
-            <!-- статичный пример, позже отзывы придут с сервера -->
-            <article class="card border-bk-yellow bg-bk-card mb-3">
-                <div class="card-body">
-                    <h3 class="fs-6 fw-bold mb-1">Alex</h3>
-                    <p class="mb-1" role="img" aria-label="5 out of 5">★★★★★</p>
-                    <p class="mb-0">I could not put it down. I will read it again.</p>
-                </div>
-            </article>
-            <article class="card border-bk-yellow bg-bk-card mb-3">
-                <div class="card-body">
-                    <h3 class="fs-6 fw-bold mb-1">Maria</h3>
-                    <p class="mb-1" role="img" aria-label="4 out of 5">★★★★☆</p>
-                    <p class="mb-0">A good book, although the beginning felt a little slow.</p>
-                </div>
-            </article>
+            <div id="reviews-list"></div>
 
             <h2 class="fs-4 mt-4 mb-3">Add review</h2>
-            <form id="review-form" novalidate>
-                <div class="mb-3">
-                    <label for="review-name" class="form-label">Name</label>
-                    <input type="text" id="review-name" name="name" class="form-control bg-white" maxlength="50">
-                    <div class="invalid-feedback text-dark fw-bold">Enter your name.</div>
-                </div>
+            <p id="review-login" hidden><a href="login.html">Log in to leave a review</a></p>
+            <form id="review-form" novalidate hidden>
                 <div class="mb-3">
                     <label for="review-rating" class="form-label">Rating</label>
                     <select id="review-rating" name="rating" class="form-select bg-white">
@@ -94,12 +73,12 @@
                         <option>4</option>
                         <option>5</option>
                     </select>
-                    <div class="invalid-feedback text-dark fw-bold">Choose a rating.</div>
+                    <div class="invalid-feedback text-dark fw-bold" id="review-rating-error">Choose a rating.</div>
                 </div>
                 <div class="mb-3">
                     <label for="review-text" class="form-label">Review</label>
                     <textarea id="review-text" name="text" class="form-control bg-white" rows="4" maxlength="1000"></textarea>
-                    <div class="invalid-feedback text-dark fw-bold">Write your review.</div>
+                    <div class="invalid-feedback text-dark fw-bold" id="review-text-error">Write your review.</div>
                 </div>
                 <button type="submit" class="btn btn-dark">Add review</button>
                 <p id="review-status" class="mt-2 mb-0" role="status"></p>
@@ -117,6 +96,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/api.js"></script>
+<script src="js/render.js"></script>
 <script src="js/bookinfo.js"></script>
 </body>
 </html>

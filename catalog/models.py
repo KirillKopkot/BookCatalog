@@ -49,6 +49,17 @@ class Book(models.Model):
         return self.title
 
 
+# Профиль пользователя: дополнительные данные к встроенной модели User.
+# Хранит год рождения (может быть пустым, например у пользователя, созданного в админке).
+# Связи: User (один к одному, related_name="profile").
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    birth_year = models.PositiveSmallIntegerField(null=True, blank=True)
+
+    def __str__(self):
+        return self.user.username
+
+
 # Отзыв пользователя о книге. Хранит оценку 1–5, текст и дату.
 # Связи: Book (related_name="reviews") и User (встроенная модель Django).
 class Review(models.Model):

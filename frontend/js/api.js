@@ -20,7 +20,10 @@ async function parseResponse(response) {
         // Ответ без JSON (например, пустой или страница ошибки) — data остаётся null.
     }
     if (!response.ok) {
-        throw new Error((data && data.error) || 'Request failed (' + response.status + ')');
+        const error = new Error((data && data.error) || 'Request failed (' + response.status + ')');
+        error.status = response.status;           // код ответа, например 401
+        error.errors = (data && data.errors) || null; // ошибки по полям (регистрация)
+        throw error;
     }
     return data;
 }
@@ -71,3 +74,89 @@ function createErrorMessage(text) {
     alert.textContent = text;
     return alert;
 }
+
+// ---------- Сессия и шапка ----------
+
+// Ставит cookie csrftoken (нужна для POST-запросов).
+function loadCsrf() {
+    return apiGet('/api/csrf/');
+}
+
+// Возвращает вошедшего пользователя {username, email, birth_year, is_staff} или null.
+async function loadMe() {
+    try {
+        return await apiGet('/api/me/');
+    } catch (error) {
+        if (error.status === 401) return null;
+        throw error;
+    }
+}
+
+// Создаёт пункт меню: ссылку или (если href не задан) кнопку.
+function createNavItem(text, href, onClick) {
+    const item = document.createElement('li');
+    item.className = 'nav-item';
+    const link = document.createElement(href ? 'a' : 'button');
+    link.className = 'nav-link' + (href ? '' : ' btn btn-link');
+    link.textContent = text;
+    if (href) {
+        link.href = href;
+        if (window.location.pathname.endsWith('/' + href)) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+        }
+    } else {
+        link.type = 'button';
+        link.addEventListener('click', onClick);
+    }
+    item.append(link);
+    return item;
+}
+
+// Выход: запрос на сервер и переход на главную.
+async function logOut() {
+    try {
+        await apiSend('/api/logout/', 'POST', {});
+        window.location.href = 'index.html';
+    } catch (error) {
+        document.querySelector('main').prepend(createErrorMessage('Could not log out. ' + error.message));
+    }
+}
+
+// Заполняет правую часть шапки (<ul id="auth-nav">):
+// гость видит Login и Register, вошедший — своё имя (ссылка на профиль) и Log out.
+function renderAuthNav(user) {
+    const nav = document.getElementById('auth-nav');
+    if (!nav) return;
+    if (user) {
+        nav.replaceChildren(
+            createNavItem(user.username, 'profile.html'),
+            createNavItem('Log out', '', logOut)
+        );
+    } else {
+        nav.replaceChildren(
+            createNavItem('Login', 'login.html'),
+            createNavItem('Register', 'register.html')
+        );
+    }
+}
+
+// Пользователь, уже полученный с сервера (null — гость или ещё не загружен).
+let currentUser = null;
+
+// Вызывается на каждой странице: ставит csrf-cookie, узнаёт пользователя и рисует шапку.
+// Возвращает промис с пользователем (или null) — страницам он нужен, чтобы не спрашивать второй раз.
+async function initPage() {
+    let user = null;
+    try {
+        await loadCsrf();
+        user = await loadMe();
+    } catch (error) {
+        // Сервер недоступен: страница работает как для гостя.
+    }
+    currentUser = user;
+    renderAuthNav(user);
+    return user;
+}
+
+const pageReady = initPage();

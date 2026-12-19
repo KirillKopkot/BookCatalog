@@ -4,8 +4,14 @@ from . import views
 
 # Подключается в booknest/urls.py по адресу /api/
 urlpatterns = [
+    path('csrf/', views.csrf),
+    path('register/', views.register),
+    path('login/', views.login_view),
+    path('logout/', views.logout_view),
+    path('me/', views.me),
     path('genres/', views.genre_list),
     path('books/', views.book_list),
     path('books/top/', views.book_top),  # выше books/<id>/
     path('books/<int:book_id>/', views.book_detail),
+    path('books/<int:book_id>/reviews/', views.book_reviews),
 ]

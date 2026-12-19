@@ -41,6 +41,8 @@ async function loadBook() {
         if (!/^\d+$/.test(id || '')) throw new Error('Book not found');
         book = await apiGet('/api/books/' + id + '/');
         showBook();
+        loadReviews();
+        showReviewForm();
     } catch (error) {
         if (error.message === 'Book not found') {
             showProblem('Book not found');
@@ -54,39 +56,114 @@ async function loadBook() {
 
 loadBook();
 
-// ---------- Форма «Add review» ----------
-const form = document.getElementById('review-form');
-const fields = [form.elements.name, form.elements.rating, form.elements.text];
-const status = document.getElementById('review-status');
+// ---------- Отзывы ----------
+const reviewsList = document.getElementById('reviews-list');
 
-// Помечает пустые поля; значение из одних пробелов считается пустым.
-function checkField(field) {
-    const valid = field.value.trim() !== '';
-    field.classList.toggle('is-invalid', !valid);
-    field.setAttribute('aria-invalid', String(!valid));
-    return valid;
+// Карточка одного отзыва. Весь текст ставится через textContent.
+function createReviewCard(review) {
+    const card = createElement('article', 'card border-bk-yellow bg-bk-card mb-3');
+    const body = createElement('div', 'card-body');
+    const stars = createElement('p', 'mb-1', '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating));
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', review.rating + ' out of 5');
+    const date = new Date(review.created_at).toLocaleDateString();
+    body.append(
+        createElement('h3', 'fs-6 fw-bold mb-1', review.username),
+        stars,
+        createElement('p', 'mb-1', review.text),
+        createElement('p', 'text-secondary small mb-0', date)
+    );
+    card.append(body);
+    return card;
 }
 
-for (const field of fields) {
+function showNoReviews() {
+    reviewsList.replaceChildren(createElement('p', 'text-secondary', 'No reviews yet. Be the first!'));
+}
+
+async function loadReviews() {
+    reviewsList.replaceChildren(createSpinner());
+    try {
+        const reviews = await apiGet('/api/books/' + book.id + '/reviews/');
+        if (reviews.length === 0) {
+            showNoReviews();
+        } else {
+            reviewsList.replaceChildren(...reviews.map(createReviewCard));
+        }
+    } catch (error) {
+        reviewsList.replaceChildren(createErrorMessage('Could not load reviews. ' + error.message));
+    }
+}
+
+// ---------- Форма «Add review» ----------
+const form = document.getElementById('review-form');
+const ratingField = form.elements.rating;
+const textField = form.elements.text;
+const status = document.getElementById('review-status');
+
+// Гостю вместо формы показывается ссылка на вход.
+async function showReviewForm() {
+    const user = await pageReady;
+    form.hidden = user === null;
+    document.getElementById('review-login').hidden = user !== null;
+}
+
+// Показывает или снимает ошибку у поля; пустой message — поле верное.
+function setFieldError(field, message) {
+    field.classList.toggle('is-invalid', message !== '');
+    field.setAttribute('aria-invalid', String(message !== ''));
+    if (message) document.getElementById(field.id + '-error').textContent = message;
+}
+
+function checkRating() {
+    const message = ratingField.value === '' ? 'Choose a rating.' : '';
+    setFieldError(ratingField, message);
+    return message === '';
+}
+
+function checkText() {
+    const message = textField.value.trim() === '' ? 'Write your review.' : '';
+    setFieldError(textField, message);
+    return message === '';
+}
+
+for (const [field, check] of [[ratingField, checkRating], [textField, checkText]]) {
     field.addEventListener('input', () => {
         status.textContent = '';
-        if (field.classList.contains('is-invalid')) checkField(field);
+        if (field.classList.contains('is-invalid')) check();
     });
 }
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
     event.preventDefault();
 
-    const invalid = fields.filter(field => !checkField(field));
-    if (invalid.length > 0) {
+    const validRating = checkRating();
+    const validText = checkText();
+    if (!validRating || !validText) {
         status.textContent = '';
-        invalid[0].focus();
+        (validRating ? textField : ratingField).focus();
         return;
     }
 
-    const [name, rating, text] = fields.map(field => field.value.trim());
-    // Пока только вывод в консоль; сохранение в базу появится на шаге с Django.
-    console.log('New review:', { bookId: book && book.id, name, rating: Number(rating), text });
-    form.reset();
-    status.textContent = 'Review received. It is not saved yet.';
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.textContent = '';
+    try {
+        const review = await apiSend('/api/books/' + book.id + '/reviews/', 'POST', {
+            rating: Number(ratingField.value),
+            text: textField.value.trim()
+        });
+        // Новый отзыв — наверх списка, без перезагрузки страницы.
+        if (reviewsList.querySelector('article') === null) reviewsList.replaceChildren();
+        reviewsList.prepend(createReviewCard(review));
+        form.reset();
+        status.textContent = 'Review added.';
+    } catch (error) {
+        // Ошибки по полям сервер присылает в error.errors.
+        if (error.errors && error.errors.rating) setFieldError(ratingField, error.errors.rating);
+        if (error.errors && error.errors.text) setFieldError(textField, error.errors.text);
+        status.textContent = error.errors ? '' : error.message;
+    } finally {
+        button.disabled = false;
+    }
 });

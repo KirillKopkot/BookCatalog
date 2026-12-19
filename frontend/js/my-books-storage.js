@@ -3,14 +3,9 @@
 // На шаге с Django книги будут храниться в базе и приходить через fetch
 // только для вошедшего пользователя.
 
-// Текущий пользователь — профиль, который сохраняет register.js.
+// Username вошедшего пользователя или null. Берётся из ответа /api/me/ (см. js/api.js).
 function getCurrentUser() {
-    try {
-        const profile = JSON.parse(localStorage.getItem('userProfile'));
-        return profile && typeof profile.username === 'string' ? profile.username : null;
-    } catch (error) {
-        return null;
-    }
+    return currentUser ? currentUser.username : null;
 }
 
 function loadMyBooks(user) {

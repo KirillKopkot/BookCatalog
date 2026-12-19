@@ -1,7 +1,16 @@
+import json
+import re
+from datetime import date
+
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
+from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import JsonResponse
+from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .models import Book, Genre
+from .models import Book, Genre, Profile, Review
 
 # Допустимые значения параметра sort -> поле сортировки.
 # Год и рейтинг — от большего к меньшему (как в подписях на странице), название — по алфавиту.
@@ -67,3 +76,198 @@ def book_detail(request, book_id):
 def book_top(request):
     books = Book.objects.select_related('author', 'genre').order_by('-rating', 'title')[:4]
     return JsonResponse([book_to_dict(b) for b in books], safe=False)
+
+
+# ---------- Отзывы ----------
+
+MAX_REVIEW_LENGTH = 1000
+
+
+def review_to_dict(review):
+    return {
+        'id': review.id,
+        'username': review.user.username,
+        'rating': review.rating,
+        'text': review.text,
+        'created_at': review.created_at.isoformat(),
+    }
+
+
+# GET /api/books/<id>/reviews/ — отзывы к книге, новые сверху.
+# POST — добавить отзыв (только для вошедшего): {rating: 1-5, text}. Автор берётся из сессии.
+@require_http_methods(['GET', 'POST'])
+def book_reviews(request, book_id):
+    try:
+        book = Book.objects.get(pk=book_id)
+    except Book.DoesNotExist:
+        return JsonResponse({'error': 'Book not found'}, status=404)
+
+    if request.method == 'GET':
+        reviews = book.reviews.select_related('user').order_by('-created_at', '-id')
+        return JsonResponse([review_to_dict(r) for r in reviews], safe=False)
+
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Log in to leave a review'}, status=401)
+
+    data = read_json(request)
+    if data is None:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+
+    rating = data.get('rating')
+    # bool в Python — подвид int, поэтому True/False отсекаем отдельно.
+    if isinstance(rating, str) and rating.strip().isdigit():
+        rating = int(rating)
+    if not isinstance(rating, int) or isinstance(rating, bool) or not 1 <= rating <= 5:
+        return JsonResponse({'errors': {'rating': 'Choose a rating from 1 to 5.'}}, status=400)
+
+    text = text_field(data, 'text')
+    if text == '':
+        return JsonResponse({'errors': {'text': 'Write your review.'}}, status=400)
+    if len(text) > MAX_REVIEW_LENGTH:
+        return JsonResponse(
+            {'errors': {'text': f'Review must be at most {MAX_REVIEW_LENGTH} characters.'}}, status=400)
+
+    review = Review.objects.create(book=book, user=request.user, rating=rating, text=text)
+    return JsonResponse(review_to_dict(review), status=201)
+
+
+# ---------- Авторизация (сессии Django) ----------
+
+# GET /api/csrf/ — ставит cookie csrftoken; фронтенд вызывает её в начале каждой страницы.
+@ensure_csrf_cookie
+@require_GET
+def csrf(request):
+    return JsonResponse({'ok': True})
+
+
+# Читает JSON из тела запроса; если это не объект JSON — возвращает None.
+def read_json(request):
+    try:
+        data = json.loads(request.body)
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+# Значение поля как строка без пробелов по краям (не строка -> '').
+def text_field(data, name):
+    value = data.get(name, '')
+    return value.strip() if isinstance(value, str) else ''
+
+
+# Проверки повторяют register.js. Каждая возвращает текст ошибки или ''.
+def check_username(username):
+    if len(username) < 3:
+        return 'Username must be at least 3 characters.'
+    if len(username) > 150:
+        return 'Username must be at most 150 characters.'
+    if User.objects.filter(username__iexact=username).exists():
+        return 'This username is already taken.'
+    return ''
+
+
+def check_email(email):
+    if email == '':
+        return 'Enter your email.'
+    if not re.match(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$', email):
+        return 'Enter a valid email, e.g. name@example.com.'
+    if User.objects.filter(email__iexact=email).exists():
+        return 'This email is already registered.'
+    return ''
+
+
+def check_password(password):
+    if len(password) < 8:
+        return 'Password must be at least 8 characters.'
+    if not re.search('[A-Za-z]', password):
+        return 'Password must contain a letter.'
+    if not re.search(r'\d', password):
+        return 'Password must contain a digit.'
+    return ''
+
+
+def check_birth_year(value):
+    text = str(value).strip() if isinstance(value, (str, int)) and not isinstance(value, bool) else ''
+    max_year = date.today().year - 10
+    if not re.fullmatch(r'\d{4}', text):
+        return 'Enter a 4-digit year, e.g. 1995.'
+    if not 1920 <= int(text) <= max_year:
+        return f'Year must be between 1920 and {max_year}.'
+    return ''
+
+
+# Данные пользователя для /api/me/.
+def user_to_dict(user):
+    profile = Profile.objects.filter(user=user).first()
+    return {
+        'username': user.username,
+        'email': user.email,
+        'birth_year': profile.birth_year if profile else None,
+        'is_staff': user.is_staff,
+    }
+
+
+# POST /api/register/ — регистрация и сразу вход.
+# Ошибки: 400 {"errors": {"поле": "текст"}}.
+@require_POST
+def register(request):
+    data = read_json(request)
+    if data is None:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+
+    username = text_field(data, 'username')
+    email = text_field(data, 'email')
+    password = data.get('password', '')
+    password = password if isinstance(password, str) else ''
+    birth_year = data.get('birth_year', '')
+
+    errors = {
+        'username': check_username(username),
+        'email': check_email(email),
+        'password': check_password(password),
+        'birth_year': check_birth_year(birth_year),
+    }
+    errors = {name: message for name, message in errors.items() if message}
+    if errors:
+        return JsonResponse({'errors': errors}, status=400)
+
+    try:
+        with transaction.atomic():
+            # create_user сохраняет пароль в виде хеша.
+            user = User.objects.create_user(username=username, email=email, password=password)
+            Profile.objects.create(user=user, birth_year=int(str(birth_year).strip()))
+    except IntegrityError:
+        # Кто-то успел занять это имя между проверкой и созданием.
+        return JsonResponse({'errors': {'username': 'This username is already taken.'}}, status=400)
+
+    login(request, user)
+    return JsonResponse(user_to_dict(user), status=201)
+
+
+# POST /api/login/ — вход по username и password.
+@require_POST
+def login_view(request):
+    data = read_json(request) or {}
+    username = text_field(data, 'username')
+    password = data.get('password', '')
+    user = authenticate(request, username=username,
+                        password=password if isinstance(password, str) else '')
+    if user is None:
+        return JsonResponse({'error': 'Wrong username or password'}, status=400)
+    login(request, user)
+    return JsonResponse(user_to_dict(user))
+
+
+# POST /api/logout/ — выход.
+@require_POST
+def logout_view(request):
+    logout(request)
+    return JsonResponse({'ok': True})
+
+
+# GET /api/me/ — данные вошедшего пользователя или 401.
+@require_GET
+def me(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Not logged in'}, status=401)
+    return JsonResponse(user_to_dict(request.user))

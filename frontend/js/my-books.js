@@ -2,7 +2,7 @@
 // Списки хранятся в localStorage (js/my-books-storage.js).
 // На шаге с Django книги будут храниться в базе и приходить через fetch
 // только для вошедшего пользователя.
-const user = getCurrentUser();
+let user = null; // username вошедшего пользователя (из /api/me/)
 const form = document.getElementById('book-form');
 const bookList = document.getElementById('my-books-list');
 const emptyMessage = document.getElementById('no-my-books');
@@ -129,10 +129,13 @@ function initForm() {
     });
 }
 
-if (user === null) {
-    document.getElementById('guest').hidden = false;
-} else {
-    document.getElementById('member').hidden = false;
-    initForm();
-    showMyBooks();
-}
+pageReady.then(me => {
+    user = me ? me.username : null;
+    if (user === null) {
+        document.getElementById('guest').hidden = false;
+    } else {
+        document.getElementById('member').hidden = false;
+        initForm();
+        showMyBooks();
+    }
+});
