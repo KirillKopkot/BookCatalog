@@ -1,5 +1,4 @@
-// Отрисовка книг. Данные берутся из массива BOOKS (js/books-data.js);
-// позже он будет заменён на запрос fetch к серверу Django.
+// Отрисовка книг. Данные приходят с сервера Django (см. js/api.js).
 
 // Создаёт элемент с классами и текстом (textContent не выполняет HTML из данных).
 function createElement(tag, className, text) {

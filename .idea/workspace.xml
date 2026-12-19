@@ -2,8 +2,17 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="ab815703-0181-47fd-8ee7-dd18790ef212" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/booknest/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/booknest/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/catalog/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/bookinfo.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/bookinfo.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/catalog.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/catalog.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/bookinfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/bookinfo.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/books-data.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/catalog.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/catalog.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/home.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/home.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/my-books.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/my-books.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/js/render.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/js/render.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/my-books.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/my-books.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,7 +118,7 @@
       <workItem from="1796635137825" duration="487000" />
       <workItem from="1797172792547" duration="7466000" />
       <workItem from="1797438612995" duration="20000" />
-      <workItem from="1797668598248" duration="4814000" />
+      <workItem from="1797668598248" duration="5165000" />
     </task>
     <servers />
   </component>

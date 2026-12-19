@@ -4,10 +4,10 @@ from django.http import JsonResponse
 from .models import Book, Genre
 
 # Допустимые значения параметра sort -> поле сортировки.
-# Рейтинг сортируем от большего к меньшему, остальное по возрастанию.
+# Год и рейтинг — от большего к меньшему (как в подписях на странице), название — по алфавиту.
 SORT_FIELDS = {
     'title': 'title',
-    'year': 'year',
+    'year': '-year',  # сначала новые
     'rating': '-rating',
 }
 

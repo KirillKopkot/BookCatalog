@@ -78,10 +78,16 @@ function checkField(name) {
 }
 
 function initForm() {
-    // Жанры те же, что в каталоге.
-    for (const genre of [...new Set(BOOKS.map(book => book.genre))].sort()) {
-        form.elements.genre.add(new Option(genre, genre));
-    }
+    // Жанры те же, что в каталоге: список приходит с сервера.
+    apiGet('/api/genres/')
+        .then(genres => {
+            for (const genre of genres) {
+                form.elements.genre.add(new Option(genre.name, genre.name));
+            }
+        })
+        .catch(error => {
+            formStatus.textContent = 'Could not load genres. ' + error.message;
+        });
 
     for (const name in CHECKS) {
         form.elements[name].addEventListener('input', () => {

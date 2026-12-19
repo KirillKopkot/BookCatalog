@@ -1,6 +1,6 @@
-// Страница книги: id берётся из адреса (bookinfo.html?id=3), книга — из BOOKS.
+// Страница книги: id берётся из адреса (bookinfo.html?id=3), книга — с сервера (/api/books/<id>/).
 const id = new URLSearchParams(window.location.search).get('id');
-const book = BOOKS.find(item => String(item.id) === id);
+let book = null;
 
 function showBook() {
     document.title = book.title + ' — BookNest';
@@ -26,12 +26,33 @@ function showBook() {
     document.getElementById('book').hidden = false;
 }
 
-if (book) {
-    showBook();
-} else {
-    document.title = 'Book not found — BookNest';
+// Показывает блок с сообщением вместо книги; title — заголовок, message — пояснение (необязательно).
+function showProblem(title, message) {
+    document.title = title + ' — BookNest';
+    document.getElementById('not-found-title').textContent = title;
+    const text = document.getElementById('not-found-message');
+    text.textContent = message || '';
+    text.hidden = !message;
     document.getElementById('not-found').hidden = false;
 }
+
+async function loadBook() {
+    try {
+        if (!/^\d+$/.test(id || '')) throw new Error('Book not found');
+        book = await apiGet('/api/books/' + id + '/');
+        showBook();
+    } catch (error) {
+        if (error.message === 'Book not found') {
+            showProblem('Book not found');
+        } else {
+            showProblem('Could not load the book', error.message);
+        }
+    } finally {
+        document.getElementById('book-loading').hidden = true;
+    }
+}
+
+loadBook();
 
 // ---------- Форма «Add review» ----------
 const form = document.getElementById('review-form');
@@ -65,7 +86,7 @@ form.addEventListener('submit', event => {
 
     const [name, rating, text] = fields.map(field => field.value.trim());
     // Пока только вывод в консоль; сохранение в базу появится на шаге с Django.
-    console.log('New review:', { bookId: book.id, name, rating: Number(rating), text });
+    console.log('New review:', { bookId: book && book.id, name, rating: Number(rating), text });
     form.reset();
     status.textContent = 'Review received. It is not saved yet.';
 });
