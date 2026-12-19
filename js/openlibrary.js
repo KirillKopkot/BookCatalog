@@ -1,5 +1,5 @@
 // Блок «Find more in Open Library»: поиск через публичный Open Library Search API.
-// Использует createElement из js/render.js.
+// Использует createElement из js/render.js и функции из js/my-books-storage.js.
 const OL_SEARCH_URL = 'https://openlibrary.org/search.json?limit=12&fields=key,title,author_name,first_publish_year,cover_i&q=';
 const OL_COVER_URL = 'https://covers.openlibrary.org/b/id/';
 
@@ -14,30 +14,6 @@ let olLastRequest = 0; // ответ на устаревший запрос не
 
 // ---------- сохранение в My Books ----------
 
-// Текущий пользователь — профиль, который сохраняет register.js.
-function getCurrentUser() {
-    try {
-        const profile = JSON.parse(localStorage.getItem('userProfile'));
-        return profile && typeof profile.username === 'string' ? profile.username : null;
-    } catch (error) {
-        return null;
-    }
-}
-
-// У каждого пользователя свой список: myBooks:<username>.
-function loadMyBooks(user) {
-    try {
-        const books = JSON.parse(localStorage.getItem('myBooks:' + user));
-        return Array.isArray(books) ? books : [];
-    } catch (error) {
-        return [];
-    }
-}
-
-function isSameBook(a, b) {
-    return a.title === b.title && a.author === b.author && a.year === b.year;
-}
-
 // Возвращает false, если пользователь не зарегистрирован.
 function saveToMyBooks(book) {
     const user = getCurrentUser();
@@ -47,7 +23,7 @@ function saveToMyBooks(book) {
     const books = loadMyBooks(user);
     if (!books.some(saved => isSameBook(saved, book))) {
         books.push(book);
-        localStorage.setItem('myBooks:' + user, JSON.stringify(books));
+        storeMyBooks(user, books);
     }
     return true;
 }
@@ -95,7 +71,7 @@ function createOpenLibraryCard(doc) {
         }
     });
 
-    const body = createElement('div', 'book-card__body');
+    const body = createElement('div', 'book-card__body book-card__body--actions');
     body.append(
         createElement('p', 'book-card__title', book.title),
         createElement('p', 'book-card__author', book.author || 'Unknown author'),

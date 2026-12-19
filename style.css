@@ -50,7 +50,7 @@ body {
 }
 
 /* ========== Шапка ========== */
-/* шрифт и цвет шапки и подвала заданы явно: на register.html у body свои (register.css) */
+/* шрифт и цвет шапки заданы явно */
 .site-header {
     font: 400 16px/1.5 var(--bk-font);
     color: var(--bk-text);
@@ -115,6 +115,16 @@ body {
 .book-card__author,
 .book-card__genre { font-size: 14px; }
 .book-card__genre { color: var(--bk-text-green); }
+
+/* карточка с кнопкой: кнопка прижата к низу, чтобы в ряду они стояли ровно */
+.book-card__body--actions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+}
+
+.book-card__body--actions button { margin-top: auto !important; }
 
 /* звёзды рейтинга: закрашенная часть задаётся переменной --rating (от 0 до 5) */
 .stars {

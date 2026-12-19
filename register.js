@@ -1,146 +1,94 @@
 function byId(id) { return document.getElementById(id); }
 
-// Показывает (или убирает, если msg пустой) ошибку рядом с полем
-function setError(name, msg) {
-    byId(name + '-err').textContent = msg;
-    byId('f-' + name).classList.toggle('is-error', msg !== '');
+const PROFILE_KEY = 'userProfile';
+
+// Каждая функция проверки возвращает текст ошибки или '' если всё верно
+function validateUsername() {
+    if (byId('username').value.trim().length < 3) return 'Username must be at least 3 characters.';
+    return '';
 }
 
-// Каждая проверка возвращает текст ошибки или '' если всё верно
-function validateUsername() {
-    let name = byId('username').value.trim();
-    if (name.length < 2) return 'Username must be at least 2 characters.';
+function validateEmail() {
+    let email = byId('email').value.trim();
+    if (email === '') return 'Enter your email.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return 'Enter a valid email, e.g. name@example.com.';
     return '';
 }
 
 function validatePassword() {
-    if (byId('password').value === '') return 'Enter a password.';
+    let password = byId('password').value;
+    if (password.length < 8) return 'Password must be at least 8 characters.';
+    if (!/[A-Za-z]/.test(password)) return 'Password must contain a letter.';
+    if (!/\d/.test(password)) return 'Password must contain a digit.';
     return '';
 }
 
 function validateConfirm() {
+    if (byId('confirm').value === '') return 'Repeat the password.';
     if (byId('confirm').value !== byId('password').value) return 'Passwords do not match.';
     return '';
 }
 
 function validateYear() {
     let text = byId('year').value.trim();
-    let currentYear = new Date().getFullYear();
+    let maxYear = new Date().getFullYear() - 10;
     if (!/^\d{4}$/.test(text)) return 'Enter a 4-digit year, e.g. 1995.';
     let year = Number(text);
-    if (year < 1900 || year > currentYear) return 'Enter a real year of birth.';
-    if (currentYear - year <= 18) return 'You must be over 18 years old.';
-    return '';
-}
-
-function validatePhoto() {
-    let files = byId('photo').files;
-    if (files.length === 0) return 'Upload your photo.';
-    if (!files[0].type.startsWith('image/')) return 'The file must be an image.';
-    return '';
-}
-
-function validateAbout() {
-    let words = byId('about').value.trim().split(/\s+/).filter(Boolean);
-    if (words.length < 30) return 'Write at least 30 words (now ' + words.length + ').';
+    if (year < 1920 || year > maxYear) return 'Year must be between 1920 and ' + maxYear + '.';
     return '';
 }
 
 let CHECKS = {
     username: validateUsername,
+    email: validateEmail,
     password: validatePassword,
     confirm: validateConfirm,
-    year: validateYear,
-    photo: validatePhoto,
-    about: validateAbout
+    year: validateYear
 };
+
+// Bootstrap: is-invalid + invalid-feedback при ошибке, is-valid если всё верно
+function checkField(name) {
+    let msg = CHECKS[name]();
+    let input = byId(name);
+    byId(name + '-err').textContent = msg;
+    input.classList.toggle('is-invalid', msg !== '');
+    input.classList.toggle('is-valid', msg === '');
+    return msg === '';
+}
 
 function validateAll() {
     let ok = true;
     for (let name in CHECKS) {
-        let msg = CHECKS[name]();
-        setError(name, msg);
-        if (msg !== '') ok = false;
+        if (!checkField(name)) ok = false;
     }
     return ok;
 }
 
-byId('reg-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (validateAll()) {
-        saveProfile();
-        alert('Registration successful! Welcome, ' + byId('username').value.trim() + '.');
-    }
-});
-
-// Ошибка поля убирается, как только его исправили
+// Проверка при вводе
 for (let name in CHECKS) {
-    let eventName = name === 'photo' ? 'change' : 'input';
-    byId(name).addEventListener(eventName, function () {
-        if (byId(name + '-err').textContent !== '') setError(name, CHECKS[name]());
+    byId(name).addEventListener('input', function () {
+        checkField(name);
         // пароль изменился — подтверждение нужно перепроверить
-        if (name === 'password' && byId('confirm-err').textContent !== '') setError('confirm', validateConfirm());
+        if (name === 'password' && byId('confirm').value !== '') checkField('confirm');
     });
 }
 
-// ---------- профиль в localStorage ----------
-let PROFILE_KEY = 'userProfile';
-let NO_DATA_MSG = 'No saved user data was found.';
+// Проверка при отправке
+byId('reg-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validateAll()) return;
 
-// Сохраняет только имя, год рождения и "о себе" (без пароля и фото)
-function saveProfile() {
-    let profile = {
+    // Пароль в localStorage не кладём: хранить его нужно только на сервере.
+    let user = {
         username: byId('username').value.trim(),
-        birthYear: Number(byId('year').value.trim()),
-        about: byId('about').value.trim()
+        email: byId('email').value.trim(),
+        birthYear: Number(byId('year').value.trim())
     };
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-}
 
-// Читает профиль; при отсутствии или битых данных возвращает null
-function loadProfile() {
-    let raw = localStorage.getItem(PROFILE_KEY);
-    if (raw === null) return null;
-    try {
-        let profile = JSON.parse(raw);
-        if (!profile || typeof profile.username !== 'string' ||
-            typeof profile.birthYear !== 'number' || typeof profile.about !== 'string') {
-            return null;
-        }
-        return profile;
-    } catch (e) {
-        return null;
-    }
-}
-
-// Выводит профиль через textContent (без HTML-инъекций)
-function renderProfile() {
-    let out = byId('profile-output');
-    out.textContent = '';
-    let profile = loadProfile();
-    if (profile === null) {
-        out.textContent = NO_DATA_MSG;
-        return;
-    }
-    let age = new Date().getFullYear() - profile.birthYear; // возраст не хранится
-    let rows = [
-        ['Username', profile.username],
-        ['Age', String(age)],
-        ['About', profile.about]
-    ];
-    for (let i = 0; i < rows.length; i++) {
-        let line = document.createElement('p');
-        let label = document.createElement('strong');
-        label.textContent = rows[i][0] + ': ';
-        line.appendChild(label);
-        line.appendChild(document.createTextNode(rows[i][1]));
-        out.appendChild(line);
-    }
-}
-
-byId('show-profile').addEventListener('click', renderProfile);
-
-byId('clear-profile').addEventListener('click', function () {
-    localStorage.removeItem(PROFILE_KEY);
-    renderProfile();
+    // TODO (шаг с Django): здесь будет fetch POST на сервер, например
+    // fetch('/api/register/', { method: 'POST', headers: {'Content-Type': 'application/json'},
+    //     body: JSON.stringify({...user, password: byId('password').value}) })
+    // Пока сохраняем пользователя в localStorage.
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(user));
+    window.location.href = 'profile.html';
 });

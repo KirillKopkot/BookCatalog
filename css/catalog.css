@@ -116,13 +116,5 @@
     font-size: 20px;
 }
 
-/* кнопка прижата к низу карточки, чтобы в ряду они стояли ровно */
-.catalog--external .book-card__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-}
-
-.catalog--external .book-card__body button { margin-top: auto !important; }
 .book-card__note { font-size: 14px; font-weight: 700; }
 .book-card__note:empty { display: none; }

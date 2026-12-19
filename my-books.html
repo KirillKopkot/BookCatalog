@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Books — BookNest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/catalog.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md fixed-top bg-bk-yellow site-header">
+    <div class="container-fluid px-md-4">
+        <a class="navbar-brand fw-bold" href="index.html">BookNest</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-md-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="my-books.html">My Books</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="collaboration.html">Collaboration</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+<section class="catalog">
+    <h1 class="fs-2 mb-4">My Books</h1>
+
+    <div id="guest" class="text-center py-5" hidden>
+        <p class="fs-5">Register to see your books</p>
+        <a class="btn btn-dark" href="register.html">Register</a>
+    </div>
+
+    <div id="member" hidden>
+        <section class="mb-5" style="max-width: 560px">
+            <h2 class="fs-4 mb-3">Add a book</h2>
+            <form id="book-form" novalidate>
+                <div class="mb-3">
+                    <label for="book-title" class="form-label">Title</label>
+                    <input type="text" id="book-title" name="title" class="form-control bg-white" aria-describedby="book-title-error" maxlength="200">
+                    <div id="book-title-error" class="invalid-feedback text-dark fw-bold"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="book-author" class="form-label">Author</label>
+                    <input type="text" id="book-author" name="author" class="form-control bg-white" aria-describedby="book-author-error" maxlength="100">
+                    <div id="book-author-error" class="invalid-feedback text-dark fw-bold"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="book-year" class="form-label">Year</label>
+                    <input type="text" id="book-year" name="year" class="form-control bg-white" aria-describedby="book-year-error" inputmode="numeric" maxlength="4">
+                    <div id="book-year-error" class="invalid-feedback text-dark fw-bold"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="book-genre" class="form-label">Genre</label>
+                    <select id="book-genre" name="genre" class="form-select bg-white" aria-describedby="book-genre-error">
+                        <option value="">Choose a genre</option>
+                    </select>
+                    <div id="book-genre-error" class="invalid-feedback text-dark fw-bold"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="book-review" class="form-label">Short review</label>
+                    <textarea id="book-review" name="review" class="form-control bg-white" aria-describedby="book-review-error" rows="3" maxlength="300"></textarea>
+                    <div id="book-review-error" class="invalid-feedback text-dark fw-bold"></div>
+                </div>
+                <button type="submit" class="btn btn-dark">Add a book</button>
+                <p id="book-form-status" class="mt-2 mb-0" role="status"></p>
+            </form>
+        </section>
+
+        <div id="no-my-books" class="no-books" hidden>
+            <p>You have not added any books yet</p>
+            <a class="btn btn-dark" href="catalog.html">Go to catalog</a>
+        </div>
+        <div id="my-books-list" class="book-grid"></div>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer bg-bk-yellow border-top border-dark py-3 px-3 px-md-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <div class="fw-bold">BookNest</div>
+    <div class="text-secondary small">books.example@gmail.com</div>
+    <div class="text-secondary small">© 2026 Kirill Kopkot</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/books-data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/my-books-storage.js"></script>
+<script src="js/my-books.js"></script>
+</body>
+</html>
